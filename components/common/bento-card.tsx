@@ -1,3 +1,4 @@
+import { PixelCornerBrackets } from '@/components/pixel/pixel-ui'
 import { cn } from '@/lib/utils'
 
 type BentoCardProps = {
@@ -14,6 +15,7 @@ export function BentoCard({ children, className, as: Component = 'div' }: BentoC
         className,
       )}
     >
+      <PixelCornerBrackets colorClass="bg-border transition-colors duration-200 group-hover:bg-primary" />
       {children}
     </Component>
   )

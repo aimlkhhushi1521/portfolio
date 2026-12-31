@@ -17,7 +17,8 @@ export const motion = {
 
 export const navItems = [
   { id: 'about', label: 'About' },
-  { id: 'focus', label: 'Focus' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ] as const
