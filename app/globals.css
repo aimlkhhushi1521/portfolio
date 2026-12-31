@@ -39,6 +39,31 @@
 
 /* Design system — see lib/theme.ts for the JS mirror of these values */
 :root {
+  color-scheme: light;
+  --background: #f2f5ee;
+  --surface: #e7ece2;
+  --card: #fbfcf9;
+  --card-foreground: #121612;
+  --popover: #fbfcf9;
+  --popover-foreground: #121612;
+  --foreground: #121612;
+  /* Deeper lime so highlighted text stays legible on the light background */
+  --primary: #4a7d00;
+  --primary-foreground: #f2f5ee;
+  --secondary: #e7ece2;
+  --secondary-foreground: #121612;
+  --accent: #1e8a4a;
+  --accent-foreground: #f2f5ee;
+  --muted: #e7ece2;
+  --muted-foreground: #55604f;
+  --destructive: #c23a2b;
+  --border: #cbd4c4;
+  --input: #cbd4c4;
+  --ring: #4a7d00;
+  --radius: 0rem;
+}
+
+.dark {
   color-scheme: dark;
   --background: #101210;
   --surface: #171b17;
@@ -93,6 +118,17 @@
 }
 @utility shadow-offset-muted {
   box-shadow: 4px 4px 0 0 var(--border);
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@utility animate-scroll-cue {
+  animation: scroll-cue 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* Faint engineering-paper grid used behind the hero */

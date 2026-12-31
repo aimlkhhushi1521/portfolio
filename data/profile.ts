@@ -26,10 +26,20 @@ export const profile = {
     status: 'Final Year',
   },
   timezone: 'Asia/Kolkata',
-  // Add real links here when ready — left empty so nothing is invented.
-  socials: [] as SocialLink[],
+  siteName: 'khushi.dev',
+  status: 'Open to engineering opportunities',
+  heroIntro:
+    'an AI/ML engineer and full-stack developer passionate about building intelligent, reliable and practical software solutions.',
+  specializations: ['AI/ML Engineering', 'Full-Stack Development', 'Data Engineering', 'Quality Engineering'],
+  workflow: ['Build', 'Test', 'Secure', 'Deploy'],
+  // Placeholder URLs — replace with real profiles.
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-profile' },
+    { label: 'GitHub', href: 'https://github.com/your-username' },
+  ] as SocialLink[],
   email: '',
-  resumeUrl: '',
+  // Drop the PDF at public/resume.pdf
+  resumeUrl: '/resume.pdf',
 }
 
 export const focusAreas: FocusArea[] = [

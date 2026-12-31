@@ -1,82 +1,176 @@
-import { ArrowDown, MapPin } from 'lucide-react'
+'use client'
+
+import { MotionConfig, motion } from 'framer-motion'
+import { ArrowDown, Download } from 'lucide-react'
 import { PixelButton } from '@/components/common/pixel-button'
-import { Reveal } from '@/components/common/reveal'
-import { LocalTime } from '@/components/widgets/local-time'
-import { PixelChip } from '@/components/widgets/pixel-chip'
-import { focusAreas, profile } from '@/data/profile'
+import { socialIcons } from '@/components/common/social-icons'
+import { PixelRobot } from '@/components/widgets/pixel-robot'
+import { profile } from '@/data/profile'
+import { motion as motionTokens } from '@/lib/theme'
+
+const headline: { text: string; highlight?: boolean; muted?: boolean }[][] = [
+  [{ text: 'Building ' }, { text: 'Intelligent', highlight: true }],
+  [{ text: 'Systems.' }],
+  [{ text: 'Engineering Them', muted: true }],
+  [{ text: 'for ', muted: true }, { text: 'Reality.', highlight: true }],
+]
+
+const ease = motionTokens.ease
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+    <MotionConfig reducedMotion="user">
+      <section aria-labelledby="hero-title" className="relative -mt-16 overflow-hidden pt-16">
+        <div
+          aria-hidden="true"
+          className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+        />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-16 md:grid-cols-12 md:gap-8 md:px-8 md:pb-24 md:pt-24">
-        <Reveal className="flex flex-col gap-8 md:col-span-8">
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            <span aria-hidden="true" className="size-2 bg-primary" />
-            {profile.role}
-          </p>
-
-          <h1 id="hero-title" className="font-mono text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-7xl">
-            <span className="block">{profile.tagline}</span>
-            <span className="block text-muted-foreground">
-              {'Engineering Them for '}
-              <span className="text-primary">Reality.</span>
-            </span>
-          </h1>
-
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            {"Hi, I'm "}
-            <span className="text-foreground">{profile.name}</span>
-            {'. '}
-            {profile.intro}
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <PixelButton href="#projects">
-              View Projects
-              <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </PixelButton>
-            <PixelButton href="#about" variant="outline">
-              About Me
-            </PixelButton>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.15} className="flex flex-col gap-4 md:col-span-4 md:mt-24">
-          <div className="border border-border bg-card p-6 shadow-offset-muted">
-            <PixelChip />
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              {'fig.01 — hover the chip'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 border border-border bg-surface">
-            <div className="flex flex-col gap-1 border-r border-border p-4">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Local time</span>
-              <LocalTime timeZone={profile.timezone} />
-            </div>
-            <div className="flex flex-col gap-1 p-4">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Based in</span>
-              <span className="flex items-center gap-1.5 font-mono text-sm font-bold">
-                <MapPin className="size-4 text-accent" aria-hidden="true" />
-                {profile.education.location.split(',')[0]}
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 pb-16 pt-12 md:px-8 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-20">
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, ease }}
+              className="inline-flex w-fit items-center gap-3 border border-border bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+            >
+              <span aria-hidden="true" className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping bg-accent opacity-60" />
+                <span className="relative size-2 bg-accent" />
               </span>
-            </div>
-          </div>
-        </Reveal>
-      </div>
+              {profile.status}
+            </motion.p>
 
-      <div className="relative border-y border-border bg-surface">
-        <ul className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-2 px-5 py-4 font-mono text-xs uppercase tracking-wider text-muted-foreground md:px-8">
-          {focusAreas.map((area) => (
-            <li key={area.id} className="flex items-center gap-3">
-              <span aria-hidden="true" className="size-1.5 bg-accent" />
-              {area.title}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+            <h1
+              id="hero-title"
+              className="font-mono text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
+            >
+              {headline.map((line, i) => (
+                <span key={i} className="block overflow-hidden pb-1">
+                  <motion.span
+                    className="block"
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.1 }}
+                  >
+                    {line.map((part) => (
+                      <span
+                        key={part.text}
+                        className={part.highlight ? 'text-primary' : part.muted ? 'text-muted-foreground' : undefined}
+                      >
+                        {part.text}
+                      </span>
+                    ))}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease, delay: 0.55 }}
+              className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty"
+            >
+              {"I'm "}
+              <span className="font-medium text-foreground">{profile.name}</span>
+              {', '}
+              {profile.heroIntro}
+            </motion.p>
+
+            <motion.ul
+              aria-label="Specializations"
+              className="flex flex-wrap gap-2"
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.7 } } }}
+            >
+              {profile.specializations.map((item) => (
+                <motion.li
+                  key={item}
+                  variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { ease } } }}
+                  className="border border-border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground"
+                >
+                  {item}
+                </motion.li>
+              ))}
+            </motion.ul>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease, delay: 1 }}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <PixelButton href="#projects">
+                Explore My Work
+                <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+              </PixelButton>
+              <PixelButton href={profile.resumeUrl} download variant="outline">
+                <Download className="size-4" aria-hidden="true" />
+                Download Resume
+              </PixelButton>
+
+              <ul className="flex items-center gap-2" aria-label="Social profiles">
+                {profile.socials.map((social) => {
+                  const Icon = socialIcons[social.label as keyof typeof socialIcons]
+                  return (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="grid size-11 place-items-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                      >
+                        {Icon ? <Icon className="size-4" /> : null}
+                        <span className="sr-only">{social.label} (opens in new tab)</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease, delay: 0.3 }}
+            className="mx-auto w-full max-w-sm px-6 lg:col-span-5 lg:max-w-md lg:justify-self-end"
+          >
+            <PixelRobot />
+          </motion.div>
+        </div>
+
+        <div className="relative border-y border-border bg-surface">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 md:px-8">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm font-bold uppercase tracking-[0.2em] md:text-base">
+              {profile.workflow.map((word, i) => (
+                <span key={word} className="flex items-center gap-4">
+                  <span>
+                    {word}
+                    <span className="text-primary">.</span>
+                  </span>
+                  {i < profile.workflow.length - 1 ? (
+                    <span aria-hidden="true" className="size-1 bg-border" />
+                  ) : null}
+                </span>
+              ))}
+            </p>
+
+            <a
+              href="#about"
+              className="group flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="hidden sm:inline">Scroll</span>
+              <span aria-hidden="true" className="relative h-8 w-px overflow-hidden bg-border">
+                <span className="animate-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-primary" />
+              </span>
+              <span className="sr-only">Scroll to about section</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </MotionConfig>
   )
 }
