@@ -1,16 +1,19 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { PixelLoader } from '@/components/pixel/pixel-loader'
+import { PixelSprite } from '@/components/pixel/pixel-sprite'
 import { cn } from '@/lib/utils'
 
-// '#' chassis, 'o' optic sensors, '+' energy core, '.' empty
+// '#' chassis, '+' energy core, '.' empty — optics are drawn separately so they can track the cursor
 const ROBOT = [
   '.......++.......',
   '.......##.......',
   '...##########...',
   '...#........#...',
-  '..##.oo..oo.##..',
-  '..##.oo..oo.##..',
+  '..##........##..',
+  '..##........##..',
   '...#........#...',
   '...#..++++..#...',
   '...##########...',
@@ -23,9 +26,11 @@ const ROBOT = [
   '....##....##....',
 ]
 
+const EYE_ORIGINS = [5, 9]
+const EYE_ROW = 4
+
 const cellStyles: Record<string, string> = {
   '#': 'bg-muted-foreground/70',
-  o: 'bg-accent',
   '+': 'bg-primary',
   '.': 'bg-transparent',
 }
@@ -38,22 +43,47 @@ const symbols = [
   { text: 'Σ', className: 'left-1/3 -top-5', delay: 1.2 },
 ]
 
-const pixels = [
-  'left-[8%] top-[18%] size-2 bg-primary',
-  'right-[6%] top-[8%] size-1.5 bg-accent',
-  'right-[12%] bottom-[16%] size-2 bg-primary/60',
-  'left-[14%] bottom-[8%] size-1.5 bg-accent/70',
-]
+function isEye(x: number, y: number, look: { x: number; y: number }) {
+  const top = EYE_ROW + look.y
+  if (y < top || y > top + 1) return false
+  return EYE_ORIGINS.some((ox) => x >= ox + look.x && x <= ox + look.x + 1)
+}
+
+function useLookDirection(reduce: boolean | null) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [look, setLook] = useState({ x: 0, y: 0 })
+
+  useEffect(() => {
+    if (reduce) return
+    let frame = 0
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const r = ref.current?.getBoundingClientRect()
+        if (!r) return
+        const dx = e.clientX - (r.left + r.width / 2)
+        const dy = e.clientY - (r.top + r.height * 0.3)
+        const x = Math.abs(dx) < r.width * 0.3 ? 0 : Math.sign(dx)
+        const y = Math.abs(dy) < r.height * 0.25 ? 0 : Math.sign(dy)
+        setLook((prev) => (prev.x === x && prev.y === y ? prev : { x, y }))
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [reduce])
+
+  return { ref, look }
+}
 
 export function PixelRobot() {
   const reduce = useReducedMotion()
+  const { ref, look } = useLookDirection(reduce)
 
   return (
     <div className="relative">
-      {pixels.map((p) => (
-        <span key={p} aria-hidden="true" className={cn('absolute', p)} />
-      ))}
-
       {symbols.map((s) => (
         <motion.span
           key={s.text}
@@ -72,30 +102,40 @@ export function PixelRobot() {
       <motion.div
         animate={reduce ? undefined : { y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="border border-border bg-card p-8 shadow-offset-muted md:p-10"
+        className="relative border border-border bg-card p-8 shadow-offset-muted md:p-10"
       >
         <div
+          ref={ref}
           role="img"
-          aria-label="Pixel-art engineering robot with glowing sensors and an energy core"
+          aria-label="Pixel-art engineering robot whose eyes follow your cursor"
           className="grid aspect-square w-full grid-cols-16 gap-px"
         >
           {ROBOT.flatMap((row, y) =>
-            row.split('').map((cell, x) => (
-              <span
-                key={`${x}-${y}`}
-                className={cn(
-                  'aspect-square transition-colors duration-500 hover:duration-0',
-                  cellStyles[cell],
-                  cell === '.' ? 'hover:bg-primary/30' : 'hover:bg-primary',
-                )}
-              />
-            )),
+            row.split('').map((cell, x) => {
+              const eye = isEye(x, y, look)
+              return (
+                <span
+                  key={`${x}-${y}`}
+                  className={cn(
+                    'aspect-square transition-colors duration-500 hover:duration-0',
+                    eye ? 'animate-pixel-eye-blink bg-accent' : cellStyles[cell],
+                    cell === '.' && !eye ? 'hover:bg-primary/30' : 'hover:bg-primary',
+                  )}
+                />
+              )
+            }),
           )}
         </div>
+
+        <PixelSprite
+          name="cursor"
+          className="animate-pixel-float pointer-events-none absolute bottom-20 right-8 h-6 text-foreground md:bottom-24 md:right-10"
+        />
+
         <div className="mt-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           <span>{'unit.ka-01'}</span>
           <span className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 animate-pulse bg-accent" />
+            <PixelLoader />
             online
           </span>
         </div>

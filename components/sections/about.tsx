@@ -16,6 +16,7 @@ export function About() {
     <SectionShell
       id="about"
       label="About"
+      sprite="operator"
       title="An engineer who builds, tests and ships."
       description="Models are only half the work. I care about what happens after the notebook: the product around the model, the tests that keep it honest and the pipeline that puts it in front of real users."
     >

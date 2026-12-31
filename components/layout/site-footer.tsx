@@ -1,3 +1,4 @@
+import { PixelLoader } from '@/components/pixel/pixel-loader'
 import { profile } from '@/data/profile'
 
 export function SiteFooter() {
@@ -7,6 +8,13 @@ export function SiteFooter() {
         <p>
           {'© 2026 '}
           {profile.name}
+        </p>
+        <p className="flex items-center gap-3">
+          <span>
+            <span className="text-primary">{'> '}</span>
+            {'system.status: ready'}
+          </span>
+          <PixelLoader />
         </p>
         <p>
           {profile.education.institution}

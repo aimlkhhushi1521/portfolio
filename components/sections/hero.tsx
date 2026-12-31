@@ -1,9 +1,10 @@
 'use client'
 
 import { MotionConfig, motion } from 'framer-motion'
-import { ArrowDown, Download } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { PixelButton } from '@/components/common/pixel-button'
 import { socialIcons } from '@/components/common/social-icons'
+import { PixelSprite } from '@/components/pixel/pixel-sprite'
 import { PixelRobot } from '@/components/widgets/pixel-robot'
 import { profile } from '@/data/profile'
 import { motion as motionTokens } from '@/lib/theme'
@@ -104,7 +105,7 @@ export function Hero() {
             >
               <PixelButton href="#projects">
                 Explore My Work
-                <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                <PixelSprite name="arrowDown" className="h-3.5 transition-transform group-hover:translate-y-0.5" />
               </PixelButton>
               <PixelButton href={profile.resumeUrl} download variant="outline">
                 <Download className="size-4" aria-hidden="true" />
@@ -152,7 +153,7 @@ export function Hero() {
                     <span className="text-primary">.</span>
                   </span>
                   {i < profile.workflow.length - 1 ? (
-                    <span aria-hidden="true" className="size-1 bg-border" />
+                    <PixelSprite name="arrowRight" className="h-2 text-muted-foreground/70" />
                   ) : null}
                 </span>
               ))}
@@ -163,9 +164,7 @@ export function Hero() {
               className="group flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
             >
               <span className="hidden sm:inline">Scroll</span>
-              <span aria-hidden="true" className="relative h-8 w-px overflow-hidden bg-border">
-                <span className="animate-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-primary" />
-              </span>
+              <PixelSprite name="arrowDown" className="animate-pixel-float h-4 text-primary" />
               <span className="sr-only">Scroll to about section</span>
             </a>
           </div>

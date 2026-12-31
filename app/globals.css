@@ -131,6 +131,61 @@
   }
 }
 
+/* Pixel motion: stepped timing keeps movement retro without feeling heavy */
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@utility animate-pixel-blink {
+  animation: pixel-blink 1.1s steps(1, end) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes pixel-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@utility animate-pixel-float {
+  animation: pixel-float 2.4s steps(2, jump-none) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes pixel-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+@utility animate-pixel-hop {
+  animation: pixel-hop 0.5s steps(2, jump-none);
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes pixel-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@utility animate-pixel-flicker {
+  animation: pixel-flicker 0.4s steps(1, end) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes pixel-loader {
+  0% { opacity: 1; }
+  33%, 100% { opacity: 0.2; }
+}
+@utility animate-pixel-loader {
+  animation: pixel-loader 0.9s steps(1, end) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; opacity: 1; }
+}
+
+@keyframes pixel-eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+@utility animate-pixel-eye-blink {
+  animation: pixel-eye-blink 5s steps(1, end) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
 /* Faint engineering-paper grid used behind the hero */
 @utility bg-grid {
   background-image:
